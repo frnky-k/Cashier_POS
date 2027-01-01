@@ -12,9 +12,12 @@
         <hr>
         @auth
             <h1>Congratulation, You already Login</h1>
+            <form action="/logout" method='POST'>
+                <button class='border rounded-md text-white bg-blue-600 p-3'>Logout</button>
+            </form>
         @else
             <section class='p-3'>
-            <h1 class="text-4xl mb-4 ">Register</h1>
+            <h1 class="text-4xl mb-4">Register</h1>
             <form action="/register", method='POST'>
                 <div class='p-4'>
                     <label for="">Username</label>
@@ -30,6 +33,21 @@
                 </div>
 
                 <button class='border rounded-md text-white bg-blue-600 p-3'>Register</button>
+            </section>
+            </form>
+            <section class='p-3'>
+            <h1 class="text-4xl mb-4">Login</h1>
+            <form action="/login", method='POST'>
+                <div class='p-4'>
+                    <label for="">Username</label>
+                    <input type="text" name='name' class='border rounded-sm'>
+                </div>
+                <div class='p-4'>
+                    <label for="">Password</label>
+                    <input type="password" name='password' class='border rounded-sm'>
+                </div>
+
+                <button class='border rounded-md text-white bg-blue-600 p-3'>Login</button>
             </section>
             </form>
         @endauth
