@@ -27,7 +27,7 @@ class UserController extends Controller
             'password'=>['required'],
         ]);
 
-        if(auth()->attempt(['name'=>$loginFields['name'], 'password'=>$loginFields['password']])){
+        if(auth()->attempt($loginFields)){
             $request->session()->regenerate();
             return redirect('/');
         }
